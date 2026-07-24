@@ -1,0 +1,15 @@
+#!/bin/bash
+
+# Check if Spotify is the currently focused window
+FOCUSED=$(i3-msg -t get_tree | grep -Po '(?<="class":"Spotify",)[^}]*?"focused":true')
+
+if [ -n "$FOCUSED" ]; then
+    # HIDING: Shrink and hide
+    i3-msg "[class=\"Spotify\"] resize set 600 400, move scratchpad"
+else
+    # SHOWING:
+    # 1. Bring it out of the scratchpad
+    # 2. Force it to move to DP-5
+    # 3. Resize and center it
+    i3-msg "[class=\"Spotify\"] scratchpad show, move container to output DP-5, resize set 1700 956, move position center"
+fi
